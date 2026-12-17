@@ -513,10 +513,13 @@ class BaseExoRasterizer(ABC):
 
 
 class ObsRasterizer(BaseExoRasterizer):
-    """Rasterizer for sparse spatiotemporal observation data. This is used in
-    the same way as other rasterizers (provide netcdf or flattened h5 data)
-    but it does not aggregate and leaves NaNs in the output data if there are
-    no observations within the ``distance_upper_bound`` of the target pixel.
+    """Rasterizer for sparse observations from NetCDF or flattened HDF5 data.
+
+    Each observation maps to its nearest target pixel within
+    ``distance_upper_bound``. Observations mapped to the same pixel at the
+    same timestep are averaged with equal weight, ignoring NaNs. No temporal
+    averaging is performed. Pixels with no valid observations at a given
+    timestep remain NaN.
 
     Note
     ----
