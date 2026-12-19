@@ -13,6 +13,8 @@ class Sup3rLoss(tf.keras.losses.Loss):
     """Base class for custom sup3r loss metrics. This is meant to be used as a
     base class for loss metrics that require specific input features."""
 
+    requires_physical_units = False
+
     def __init__(self, gen_features='all', true_features=None):
         """Initialize the loss with given input features
 
@@ -923,6 +925,7 @@ class GeothermalConductiveHeatTransferLoss(Sup3rLoss):
         2024. doi:10.1186/s40517-024-00304-7.
     """
 
+    requires_physical_units = True
     LOSS_METRIC = MeanSquaredError()
 
     def __init__(
@@ -1103,6 +1106,7 @@ class GeothermalPositiveTemperatureGradientLoss(Sup3rLoss):
         2024. doi:10.1186/s40517-024-00304-7.
     """
 
+    requires_physical_units = True
     LOSS_METRIC = MeanSquaredError()
 
     def __init__(self, depths=range(0, 8000, 1000), temperature_prefix='t'):
@@ -1203,6 +1207,7 @@ class GeothermalMohoBCLoss(Sup3rLoss):
         2024. doi:10.1186/s40517-024-00304-7.
     """
 
+    requires_physical_units = True
     LOSS_METRIC = MeanSquaredError()
 
     def __init__(
