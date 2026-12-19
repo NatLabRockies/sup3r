@@ -1103,6 +1103,7 @@ class GeothermalSurfaceHeatFluxLoss(Sup3rLoss):
     interior heat production or horizontal conductive flux.
     """
 
+    requires_physical_units = True
     LOSS_METRIC = MeanSquaredError()
 
     def __init__(
