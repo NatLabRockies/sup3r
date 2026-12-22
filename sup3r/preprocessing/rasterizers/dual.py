@@ -2,7 +2,6 @@
 datasets"""
 
 import logging
-from typing import Union
 from warnings import warn
 
 import numpy as np
@@ -38,9 +37,9 @@ class DualRasterizer(Container):
     @log_args
     def __init__(
         self,
-        data: Union[
-            Sup3rDataset, tuple[xr.Dataset, xr.Dataset], dict[str, xr.Dataset]
-        ],
+        data: Sup3rDataset
+        | tuple[xr.Dataset, xr.Dataset]
+        | dict[str, xr.Dataset],
         regrid_workers=1,
         regrid_lr=True,
         run_qa=True,

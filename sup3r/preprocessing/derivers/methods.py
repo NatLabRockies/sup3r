@@ -3,7 +3,6 @@
 import copy
 import logging
 from abc import ABC, abstractmethod
-from typing import Union
 
 import numpy as np
 import xarray as xr
@@ -32,7 +31,7 @@ class DerivedFeature(ABC):
 
     @classmethod
     @abstractmethod
-    def compute(cls, data: Union[Sup3rX, Sup3rDataset], **kwargs):
+    def compute(cls, data: Sup3rX | Sup3rDataset, **kwargs):
         """Compute method for derived feature. This can use any of the features
         contained in the xr.Dataset data and the attributes (e.g.
         `.lat_lon`, `.time_index` accessed through Sup3rX accessor).

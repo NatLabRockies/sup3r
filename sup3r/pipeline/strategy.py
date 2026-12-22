@@ -8,7 +8,6 @@ import pathlib
 import pprint
 from dataclasses import dataclass
 from functools import cached_property
-from typing import Optional, Union
 from warnings import warn
 
 import dask.array as da
@@ -38,13 +37,13 @@ class ForwardPassChunk:
     """Structure storing chunk data and attributes for a specific chunk going
     through the generator."""
 
-    input_data: Union[np.ndarray, da.core.Array]
+    input_data: np.ndarray | da.core.Array
     exo_data: dict
     hr_crop_slice: slice
     lr_pad_slice: slice
-    hr_lat_lon: Union[np.ndarray, da.core.Array]
+    hr_lat_lon: np.ndarray | da.core.Array
     hr_times: pd.DatetimeIndex
-    gids: Union[np.ndarray, da.core.Array]
+    gids: np.ndarray | da.core.Array
     row_inds: np.ndarray
     col_inds: np.ndarray
     out_file: str
@@ -209,23 +208,23 @@ class ForwardPassStrategy:
         NLR HPC.
     """
 
-    file_paths: Union[str, list, pathlib.Path]
+    file_paths: str | list | pathlib.Path
     model_kwargs: dict
     fwp_chunk_shape: tuple = (None, None, None)
     spatial_pad: int = 0
     temporal_pad: int = 0
     min_width: tuple = (4, 4, 4)
     model_class: str = 'Sup3rGan'
-    out_pattern: Optional[str] = None
-    input_handler_name: Optional[str] = None
-    input_handler_kwargs: Optional[dict] = None
-    exo_handler_kwargs: Optional[dict] = None
-    bias_correct_method: Optional[str] = None
-    bias_correct_kwargs: Optional[dict] = None
-    allowed_const: Optional[Union[list, bool]] = None
+    out_pattern: str | None = None
+    input_handler_name: str | None = None
+    input_handler_kwargs: dict | None = None
+    exo_handler_kwargs: dict | None = None
+    bias_correct_method: str | None = None
+    bias_correct_kwargs: dict | None = None
+    allowed_const: list | bool | None = None
     incremental: bool = True
     output_workers: int = 1
-    invert_uv: Optional[bool] = True
+    invert_uv: bool | None = True
     nn_fill: bool = True
     pass_workers: int = 1
     max_nodes: int = 1

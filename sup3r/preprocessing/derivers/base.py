@@ -4,7 +4,6 @@ rasterized features."""
 import logging
 import re
 from inspect import signature
-from typing import Union
 from warnings import warn
 
 import dask.array as da
@@ -34,7 +33,7 @@ class BaseDeriver(Container):
 
     def __init__(
         self,
-        data: Union[Sup3rX, Sup3rDataset],
+        data: Sup3rX | Sup3rDataset,
         features,
         FeatureRegistry=None,
         interp_kwargs=None,
@@ -82,7 +81,7 @@ class BaseDeriver(Container):
             else self.data[features]
         )
 
-    def _check_registry(self, feature) -> Union[type[DerivedFeature], None]:
+    def _check_registry(self, feature) -> type[DerivedFeature] | None:
         """Check if feature or matching pattern is in the feature registry
         keys. Return the corresponding value if found."""
         if feature.lower() in self.FEATURE_REGISTRY:
@@ -113,7 +112,7 @@ class BaseDeriver(Container):
 
     def check_registry(
         self, feature
-    ) -> Union[np.ndarray, da.core.Array, str, None]:
+    ) -> np.ndarray | da.core.Array | str | None:
         """Get compute method from the registry if available. Will check for
         pattern feature match in feature registry. e.g. if u_100m matches a
         feature registry entry of u_(.*)m
@@ -214,7 +213,7 @@ class BaseDeriver(Container):
 
     def derive(
         self, feature, strict=True
-    ) -> Union[np.ndarray, da.core.Array, None]:
+    ) -> np.ndarray | da.core.Array | None:
         """Resolve a feature from contained data or available derivations.
 
         Parameters
@@ -433,7 +432,7 @@ class Deriver(BaseDeriver):
 
     def __init__(
         self,
-        data: Union[Sup3rX, Sup3rDataset],
+        data: Sup3rX | Sup3rDataset,
         features,
         time_roll=0,
         time_shift=None,

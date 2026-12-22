@@ -5,9 +5,9 @@ import copy
 import datetime
 import logging
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from datetime import datetime as dt
 from functools import cached_property
-from typing import Callable
 
 from sup3r.preprocessing.base import Container
 from sup3r.preprocessing.names import FEATURE_NAMES, Dimension

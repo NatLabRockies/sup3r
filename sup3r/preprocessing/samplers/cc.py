@@ -1,7 +1,6 @@
 """Sampler for climate change applications."""
 
 import logging
-from typing import Optional
 
 import numpy as np
 
@@ -31,11 +30,11 @@ class DualSamplerCC(DualSampler):
     def __init__(
         self,
         data: Sup3rDataset,
-        sample_shape: Optional[tuple] = None,
+        sample_shape: tuple | None = None,
         batch_size: int = 16,
         s_enhance: int = 1,
         t_enhance: int = 24,
-        feature_sets: Optional[dict] = None,
+        feature_sets: dict | None = None,
         mode: str = 'lazy',
     ):
         """

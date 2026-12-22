@@ -3,7 +3,6 @@
 import itertools as it
 import logging
 from dataclasses import dataclass
-from typing import Optional, Union
 from warnings import warn
 
 import numpy as np
@@ -64,15 +63,15 @@ class ForwardPassSlicer:
         the minimum input shape to this layer must be ``[..., 4, 4, 4, ...]``
     """
 
-    coarse_shape: Union[tuple, list]
+    coarse_shape: tuple | list
     time_steps: int
     s_enhance: int
     t_enhance: int
     time_slice: slice
     temporal_pad: int
     spatial_pad: int
-    chunk_shape: Union[tuple, list]
-    min_width: Optional[Union[tuple, list]] = None
+    chunk_shape: tuple | list
+    min_width: tuple | list | None = None
 
     @log_args
     def __post_init__(self):

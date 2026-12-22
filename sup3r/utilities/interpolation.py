@@ -1,7 +1,6 @@
 """Interpolator class with methods for pressure and height interpolation"""
 
 import logging
-from typing import Union
 from warnings import warn
 
 import dask.array as da
@@ -114,8 +113,8 @@ class Interpolator:
     @classmethod
     def interp_to_level(
         cls,
-        lev_array: Union[np.ndarray, da.core.Array],
-        var_array: Union[np.ndarray, da.core.Array],
+        lev_array: np.ndarray | da.core.Array,
+        var_array: np.ndarray | da.core.Array,
         level,
         interp_kwargs=None,
     ):

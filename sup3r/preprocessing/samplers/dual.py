@@ -3,7 +3,6 @@ low and high resolution data. These paired datasets are contained in a
 Sup3rDataset object."""
 
 import logging
-from typing import Optional
 
 from sup3r.preprocessing.base import Sup3rDataset
 from sup3r.utilities.utilities import Timer
@@ -24,12 +23,12 @@ class DualSampler(Sampler):
     def __init__(
         self,
         data: Sup3rDataset,
-        sample_shape: Optional[tuple] = None,
+        sample_shape: tuple | None = None,
         batch_size: int = 16,
         s_enhance: int = 1,
         t_enhance: int = 1,
-        feature_sets: Optional[dict] = None,
-        proxy_obs_kwargs: Optional[dict] = None,
+        feature_sets: dict | None = None,
+        proxy_obs_kwargs: dict | None = None,
         mode: str = 'lazy',
     ):
         """

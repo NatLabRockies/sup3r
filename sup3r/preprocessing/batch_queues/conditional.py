@@ -2,7 +2,7 @@
 
 import logging
 from abc import abstractmethod
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -24,9 +24,9 @@ class ConditionalBatchQueue(SingleBatchQueue):
 
     def __init__(
         self,
-        samplers: Union[list['Sampler'], list['DualSampler']],
+        samplers: list['Sampler'] | list['DualSampler'],
         time_enhance_mode: str = 'constant',
-        lower_models: Optional[dict[int, Sup3rCondMom]] = None,
+        lower_models: dict[int, Sup3rCondMom] | None = None,
         s_padding: int = 0,
         t_padding: int = 0,
         end_t_padding: bool = False,

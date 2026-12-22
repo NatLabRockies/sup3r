@@ -12,7 +12,7 @@ import threading
 import time
 from abc import ABC, abstractmethod
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING
 
 import numpy as np
 import tensorflow as tf
@@ -36,13 +36,13 @@ class AbstractBatchQueue(Collection, ABC):
 
     def __init__(
         self,
-        samplers: Union[list['Sampler'], list['DualSampler']],
+        samplers: list['Sampler'] | list['DualSampler'],
         batch_size: int = 16,
         n_batches: int = 64,
         s_enhance: int = 1,
         t_enhance: int = 1,
-        queue_cap: Optional[int] = None,
-        transform_kwargs: Optional[dict] = None,
+        queue_cap: int | None = None,
+        transform_kwargs: dict | None = None,
         max_workers: int = 1,
         thread_name: str = 'training',
         mode: str = 'lazy',

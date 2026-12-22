@@ -2,7 +2,7 @@
 samplers."""
 
 import logging
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING
 
 from sup3r.preprocessing.batch_queues.base import SingleBatchQueue
 from sup3r.preprocessing.batch_queues.conditional import (
@@ -87,19 +87,19 @@ def BatchHandlerFactory(
         def __init__(
             self,
             train_containers: list['Container'],
-            val_containers: Optional[list['Container']] = None,
-            sample_shape: Optional[tuple] = None,
+            val_containers: list['Container'] | None = None,
+            sample_shape: tuple | None = None,
             batch_size: int = 16,
             n_batches: int = 64,
             s_enhance: int = 1,
             t_enhance: int = 1,
-            means: Optional[Union[dict, str]] = None,
-            stds: Optional[Union[dict, str]] = None,
-            queue_cap: Optional[int] = None,
-            transform_kwargs: Optional[dict] = None,
+            means: dict | str | None = None,
+            stds: dict | str | None = None,
+            queue_cap: int | None = None,
+            transform_kwargs: dict | None = None,
             max_workers: int = 1,
             mode: str = 'lazy',
-            feature_sets: Optional[dict] = None,
+            feature_sets: dict | None = None,
             **kwargs,
         ):
             """
@@ -236,7 +236,7 @@ def BatchHandlerFactory(
             self.stds = stats.stds
 
             if not val_samplers:
-                self.val_data: Union[list, type[self.VAL_QUEUE]] = []
+                self.val_data: list | type[self.VAL_QUEUE] = []
             else:
                 logger.info('Normalizing validation samplers.')
                 stats.normalize(val_samplers)
