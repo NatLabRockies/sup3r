@@ -14,13 +14,13 @@ jobs:
         os: [ubuntu-latest]
     env:
       OS: ${{ matrix.os }}
-      PYTHON: '3.9'
+      PYTHON: '3.12'
     steps:
     - uses: actions/checkout@v3
     - name: Setup Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
-        python-version: 3.9
+        python-version: ${{ env.PYTHON }}
     - name: Set up uv
       uses: astral-sh/setup-uv@v5
     - name: Install dependencies

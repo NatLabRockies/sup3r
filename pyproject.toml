@@ -15,13 +15,12 @@ authors = [
   {name = "Brandon Benton", email = "brandon.benton@nlr.gov"},
 ]
 license = {text = "BSD-3-Clause"}
-requires-python = ">= 3.9,<3.13"
+requires-python = ">= 3.10,<3.13"
 classifiers=[
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: BSD License",
   "Natural Language :: English",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -101,7 +100,7 @@ repository = "https://github.com/NatLabRockies/sup3r"
 line-length = 79
 indent-width = 4
 
-target-version = "py39"
+target-version = "py310"
 exclude = [
   "CSV",
   "ref.*?py",
