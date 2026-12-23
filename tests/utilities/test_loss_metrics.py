@@ -498,6 +498,51 @@ def test_geothermal_temp_grad_loss():
     assert loss_perturbed > loss_ref
 
 
+@pytest.mark.parametrize('shape', [(1, 2, 2), (1, 2, 2, 3)])
+def test_geothermal_loss_units(shape):
+    """Check physical and normalized losses in a single training graph.
+
+    Parameters
+    ----------
+    shape : tuple
+        Batch and spatial dimensions, optionally followed by time.
+    """
+    model = Sup3rGan(
+        os.path.join(CONFIG_DIR, 'spatial/gen_2x_2f.json'),
+        os.path.join(CONFIG_DIR, 'spatial/disc.json'),
+        meta={
+            'hr_out_features': ['t_1000m', 'q_0m', 't_0m'],
+            'hr_exo_features': ['gg_mantle_60km', 'q_0m_obs'],
+        },
+    )
+    loss = tf.function(model.get_loss_fun({
+        'MeanAbsoluteError': {},
+        'GeothermalObsLoss': {
+            'gen_features': ['q_0m'], 'true_features': ['q_0m_obs']
+        },
+        'GeothermalMohoBCLoss': {'heat_flow_features': ['q_0m']},
+        'GeothermalPositiveTemperatureGradientLoss': {'depths': [0, 1000]},
+    }))
+    model.set_norm_stats(
+        dict(zip(model.hr_features, [40, 50, 10, 10, 50])),
+        dict(zip(model.hr_features, [5, 10, 2, 2, 10])),
+    )
+    truth = tf.broadcast_to([0., 0., 0., 3., 3.], (*shape, 5))
+    gen = tf.broadcast_to([-1., 1., 1.], (*shape, 3))
+    with tf.GradientTape() as tape:
+        tape.watch(gen)
+        _, terms = loss(truth, gen)
+        moho = terms['geothermal_moho_bc_loss']
+
+    # Physical temperatures increase from 12 to 35 C; 60 < 4 * 16.
+    assert terms['geothermal_positive_temperature_gradient_loss'] == 0
+    assert moho == 16
+    assert terms['mean_absolute_error'] == 1
+    assert terms['geothermal_obs_loss'] == 2
+    grad = tape.gradient(moho, gen)
+    np.testing.assert_allclose(tf.reduce_sum(grad[..., 1]), -80)
+
+
 def test_geothermal_moho_bc_loss():
     """Test Moho boundary-condition loss on synthetic data."""
 

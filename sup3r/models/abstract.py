@@ -594,6 +594,23 @@ class AbstractSingleModel(ABC, TensorboardMixIn):
             hi_res_gen = tf.concat((hi_res_gen, *exo_data), axis=-1)
         return hi_res_gen
 
+    def _un_norm_loss_input(self, x, features):
+        """Restore physical units without breaking the gradient path.
+
+        Parameters
+        ----------
+        x : tf.Tensor
+            Normalized loss input with features on the last axis.
+        features : list of str
+            Feature names in tensor order.
+        """
+        if self._means is None or self._stdevs is None:
+            msg = 'Physical losses require normalization statistics.'
+            raise ValueError(msg)
+        means = tf.constant([self._means[f] for f in features], dtype=x.dtype)
+        stds = tf.constant([self._stdevs[f] for f in features], dtype=x.dtype)
+        return x * stds + means
+
     def _get_loss_inputs(self, hi_res_true, hi_res_gen, loss_func):
         """Get inputs for the given loss function according to the required
         generator output features and ground truth features. If the loss
@@ -631,6 +648,9 @@ class AbstractSingleModel(ABC, TensorboardMixIn):
 
         hr_true = tf.gather(hi_res_true, true_inds, axis=-1)
         hr_gen = tf.gather(hi_res_gen, gen_inds, axis=-1)
+        if getattr(loss_func, 'requires_physical_units', False):
+            hr_true = self._un_norm_loss_input(hr_true, true_feats)
+            hr_gen = self._un_norm_loss_input(hr_gen, gen_feats)
         return hr_true, hr_gen
 
     def calc_loss_gen_content(self, hi_res_true, hi_res_gen):
