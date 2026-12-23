@@ -18,7 +18,7 @@ load both with groups
 """
 
 import logging
-from typing import Callable, Optional, Union
+from collections.abc import Callable
 
 from rex import MultiFileNSRDBX, MultiFileWindX
 
@@ -102,21 +102,21 @@ class DataHandler(Deriver):
         features='all',
         *,
         load_features='all',
-        res_kwargs: Optional[dict] = None,
-        chunks: Union[str, dict[str, int]] = 'auto',
-        target: Optional[tuple] = None,
-        shape: Optional[tuple] = None,
-        time_slice: Union[slice, tuple, list, None] = slice(None),
-        threshold: Optional[float] = None,
+        res_kwargs: dict | None = None,
+        chunks: str | dict[str, int] = 'auto',
+        target: tuple | None = None,
+        shape: tuple | None = None,
+        time_slice: slice | tuple | list | None = slice(None),
+        threshold: float | None = None,
         time_roll: int = 0,
-        time_shift: Optional[int] = None,
+        time_shift: int | None = None,
         hr_spatial_coarsen: int = 1,
-        nan_method_kwargs: Optional[dict] = None,
-        feature_aliases: Optional[dict] = None,
-        BaseLoader: Optional[Callable] = None,
-        FeatureRegistry: Optional[dict] = None,
-        interp_kwargs: Optional[dict] = None,
-        cache_kwargs: Optional[dict] = None,
+        nan_method_kwargs: dict | None = None,
+        feature_aliases: dict | None = None,
+        BaseLoader: Callable | None = None,
+        FeatureRegistry: dict | None = None,
+        interp_kwargs: dict | None = None,
+        cache_kwargs: dict | None = None,
         **kwargs,
     ):
         """

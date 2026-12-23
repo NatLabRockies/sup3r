@@ -3,7 +3,7 @@
 import copy
 import logging
 import os
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING, Union
 from warnings import warn
 
 import dask
@@ -41,7 +41,7 @@ class Cacher(Container):
     def __init__(
         self,
         data: Union['Sup3rX', 'Sup3rDataset'],
-        cache_kwargs: Optional[dict] = None,
+        cache_kwargs: dict | None = None,
     ):
         """
         Parameters

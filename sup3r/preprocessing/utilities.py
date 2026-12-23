@@ -7,7 +7,7 @@ from glob import glob
 from importlib import import_module
 from inspect import Parameter, Signature, getfullargspec, signature
 from pathlib import Path
-from typing import ClassVar, Optional, Union
+from typing import ClassVar
 from warnings import warn
 
 import numpy as np
@@ -35,7 +35,7 @@ def lower_names(data):
     return data.rename(rename_map)
 
 
-def get_input_handler_class(input_handler_name: Optional[str] = None):
+def get_input_handler_class(input_handler_name: str | None = None):
     """Get the :class:`~sup3r.preprocessing.data_handlers.DataHandler` or
     :class:`~sup3r.preprocessing.rasterizers.Rasterizer` object.
 
@@ -421,7 +421,7 @@ def check_signatures(objs, skip_params=None):
         assert {p.name for p in params} - {'args', 'kwargs'}, msg
 
 
-def parse_features(features: Optional[Union[str, list]] = None, data=None):
+def parse_features(features: str | list | None = None, data=None):
     """Parse possible inputs for features (list, str, None, 'all'). If 'all'
     this returns all data_vars in data. If None this returns an empty list.
 

@@ -2,7 +2,6 @@
 ``Container`` objects."""
 
 import logging
-from typing import Union
 from warnings import warn
 
 import dask.array as da
@@ -82,7 +81,7 @@ class Sup3rX:
     >>> dask_array = ds['windspeed'][...] == ds['windspeed'].as_array()
     """
 
-    def __init__(self, ds: Union[xr.Dataset, Self]):
+    def __init__(self, ds: xr.Dataset | Self):
         """Initialize accessor.
 
         Parameters
@@ -133,9 +132,7 @@ class Sup3rX:
 
         return self._feature_sel_cache[cache_key]
 
-    def __getitem__(
-        self, keys
-    ) -> Union[Union[np.ndarray, da.core.Array], Self]:
+    def __getitem__(self, keys) -> np.ndarray | da.core.Array | Self:
         """Method for accessing variables. keys can optionally include a
         feature name or list of feature names as the first entry of a keys
         tuple.
@@ -452,7 +449,7 @@ class Sup3rX:
         return self
 
     @staticmethod
-    def _needs_fancy_indexing(keys) -> Union[np.ndarray, da.core.Array]:
+    def _needs_fancy_indexing(keys) -> np.ndarray | da.core.Array:
         """We use `.vindex` if keys require fancy indexing."""
         where_list = [
             ind for ind in keys if isinstance(ind, np.ndarray) and ind.ndim > 0
@@ -506,9 +503,7 @@ class Sup3rX:
                 new_vals[k] = v
         return new_vals
 
-    def assign(
-        self, vals: dict[str, Union[Union[np.ndarray, da.core.Array], tuple]]
-    ):
+    def assign(self, vals: dict[str, np.ndarray | da.core.Array | tuple]):
         """Override xarray assign and assign_coords methods to enable update
         without explicitly providing dimensions if variable already exists.
 
@@ -577,7 +572,7 @@ class Sup3rX:
         return float(mode(sec_diff, keepdims=False).mode)
 
     @property
-    def lat_lon(self) -> Union[np.ndarray, da.core.Array]:
+    def lat_lon(self) -> np.ndarray | da.core.Array:
         """Base lat lon for contained data."""
         coords = [self._ds[d] for d in Dimension.coords_2d()]
         lat_lon = self._stack_features(coords)

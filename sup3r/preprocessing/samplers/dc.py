@@ -2,7 +2,6 @@
 which are updated during training based on performance of the model."""
 
 import logging
-from typing import Optional, Union
 
 import dask.array as da
 import numpy as np
@@ -26,17 +25,13 @@ class SamplerDC(Sampler):
 
     def __init__(
         self,
-        data: Union[Sup3rX, Sup3rDataset],
-        sample_shape: Optional[tuple] = None,
+        data: Sup3rX | Sup3rDataset,
+        sample_shape: tuple | None = None,
         batch_size: int = 16,
-        feature_sets: Optional[dict] = None,
+        feature_sets: dict | None = None,
         mode: str = 'lazy',
-        spatial_weights: Optional[
-            Union[np.ndarray, da.core.Array, list]
-        ] = None,
-        temporal_weights: Optional[
-            Union[np.ndarray, da.core.Array, list]
-        ] = None,
+        spatial_weights: np.ndarray | da.core.Array | list | None = None,
+        temporal_weights: np.ndarray | da.core.Array | list | None = None,
     ):
         """
         Parameters

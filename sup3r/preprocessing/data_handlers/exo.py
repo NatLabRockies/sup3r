@@ -4,7 +4,7 @@ features."""
 
 import logging
 import pathlib
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -287,9 +287,9 @@ class ExoDataHandler:
     def __init__(
         self,
         feature: str,
-        file_paths: Union[str, list, pathlib.Path],
-        model: Optional[Union['Sup3rGan', 'MultiStepGan']] = None,
-        steps: Optional[list] = None,
+        file_paths: str | list | pathlib.Path,
+        model: 'Sup3rGan | MultiStepGan | None' = None,
+        steps: list | None = None,
         **exo_rasterizer_kwargs,
     ):
         """

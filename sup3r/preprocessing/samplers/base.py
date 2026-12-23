@@ -5,7 +5,6 @@ additional information about how different features are used by models."""
 import logging
 from fnmatch import fnmatch
 from functools import cached_property
-from typing import Optional
 from warnings import warn
 
 import numpy as np
@@ -28,10 +27,10 @@ class Sampler(Container):
     def __init__(
         self,
         data,
-        sample_shape: Optional[tuple] = None,
+        sample_shape: tuple | None = None,
         batch_size: int = 16,
-        feature_sets: Optional[dict] = None,
-        proxy_obs_kwargs: Optional[dict] = None,
+        feature_sets: dict | None = None,
+        proxy_obs_kwargs: dict | None = None,
         mode: str = 'lazy',
     ):
         """

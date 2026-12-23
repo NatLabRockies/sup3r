@@ -8,7 +8,6 @@ import copy
 import json
 import logging
 import os
-from typing import Optional
 
 import h5py
 import numpy as np
@@ -441,8 +440,8 @@ class PresRat(ZeroRateMixin, QuantileDeltaMappingCorrection):
     def write_outputs(
         self,
         fp_out: str,
-        out: Optional[dict] = None,
-        extra_attrs: Optional[dict] = None,
+        out: dict | None = None,
+        extra_attrs: dict | None = None,
     ):
         """Write outputs to an .h5 file.
 

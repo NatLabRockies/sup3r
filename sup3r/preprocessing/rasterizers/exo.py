@@ -9,7 +9,7 @@ import os
 import re
 from abc import ABC
 from dataclasses import dataclass
-from typing import ClassVar, Optional, Union
+from typing import ClassVar
 from warnings import warn
 
 import dask.array as da
@@ -125,17 +125,17 @@ class BaseExoRasterizer(ABC):
         ``Cacher._write_single.``
     """
 
-    feature: Optional[str] = None
-    file_paths: Optional[str] = None
-    source_files: Optional[str] = None
-    source_handler_kwargs: Optional[dict] = None
+    feature: str | None = None
+    file_paths: str | None = None
+    source_files: str | None = None
+    source_handler_kwargs: dict | None = None
     s_enhance: int = 1
     t_enhance: int = 1
-    input_handler_name: Optional[str] = None
-    input_handler_kwargs: Optional[dict] = None
-    cache_dir: Optional[str] = None
-    chunks: Optional[Union[str, dict]] = 'auto'
-    distance_upper_bound: Optional[int] = None
+    input_handler_name: str | None = None
+    input_handler_kwargs: dict | None = None
+    cache_dir: str | None = None
+    chunks: str | dict | None = 'auto'
+    distance_upper_bound: int | None = None
     fill_nans: bool = True
     scale_factor: float = 1.0
     max_workers: int = 1

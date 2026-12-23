@@ -12,7 +12,6 @@ import logging
 import pprint
 from abc import ABCMeta
 from collections.abc import Mapping
-from typing import Union
 from warnings import warn
 
 import numpy as np
@@ -146,7 +145,7 @@ class Sup3rDataset:
 
     def __init__(
         self,
-        **dsets: Mapping[str, Union[xr.Dataset, Sup3rX]],
+        **dsets: Mapping[str, xr.Dataset | Sup3rX],
     ):
         """
         Parameters
@@ -326,14 +325,12 @@ class Container(metaclass=Sup3rMeta):
 
     def __init__(
         self,
-        data: Union[
-            Sup3rX,
-            Sup3rDataset,
-            tuple[Sup3rX, ...],
-            tuple[Sup3rDataset, ...],
-            dict[str, Sup3rX],
-            dict[str, Sup3rDataset],
-        ] = None,
+        data: Sup3rX
+        | Sup3rDataset
+        | tuple[Sup3rX, ...]
+        | tuple[Sup3rDataset, ...]
+        | dict[str, Sup3rX]
+        | dict[str, Sup3rDataset] = None,
     ):
         """
         Parameters

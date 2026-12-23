@@ -6,7 +6,7 @@ import os
 import sys
 import threading
 from dataclasses import dataclass, replace
-from typing import ClassVar, Optional
+from typing import ClassVar
 
 import numpy as np
 import phygnn.layers.custom_layers as _phygnn_layers
@@ -65,15 +65,15 @@ class TrainingConfig:
         'out_dir': './condMom_{epoch}',
     }
 
-    input_resolution: Optional[dict] = None
-    n_epoch: Optional[int] = None
+    input_resolution: dict | None = None
+    n_epoch: int | None = None
     weight_gen_advers: float = 0.001
     train_gen: bool = True
     train_disc: bool = True
     disc_loss_bounds: tuple = (0.45, 0.6)
     checkpoint_int: int = 10
-    out_dir: Optional[str] = None
-    early_stop_on: Optional[str] = None
+    out_dir: str | None = None
+    early_stop_on: str | None = None
     early_stop_threshold: float = 0.005
     early_stop_n_epoch: int = 5
     adaptive_update_bounds: tuple = (0.0, 1.0)

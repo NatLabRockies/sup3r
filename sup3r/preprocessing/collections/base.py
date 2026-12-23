@@ -7,7 +7,7 @@ collections of data. Consider migrating once datatree has been fully
 integrated into xarray (in progress as of 8/8/2024)
 """
 
-from typing import TYPE_CHECKING, Union
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -27,11 +27,7 @@ class Collection(Container):
 
     def __init__(
         self,
-        containers: Union[
-            list['Container'],
-            list['Sampler'],
-            list['DualSampler'],
-        ],
+        containers: list['Container'] | list['Sampler'] | list['DualSampler'],
     ):
         super().__init__()
         self.data = tuple(c.data for c in containers)

@@ -9,7 +9,6 @@ Rasterizers so we can use those class methods to match factors with locations
 """
 
 import logging
-from typing import Union
 from warnings import warn
 
 import dask.array as da
@@ -116,7 +115,7 @@ def _get_spatial_bc_factors(lat_lon, feature_name, bias_fp, threshold=0.1):
 
 
 def _get_spatial_bc_quantiles(
-    lat_lon: Union[np.ndarray, da.core.Array],
+    lat_lon: np.ndarray | da.core.Array,
     base_dset: str,
     feature_name: str,
     bias_fp: str,
